@@ -51,7 +51,7 @@ func (e signalCancelError) Is(target error) bool {
 }
 
 // Version is the current build version, set at build time via -ldflags.
-var Version = "2.0.0-dev"
+var Version = "2.0.0-dev+exoscale"
 
 // testHooks holds test-only overrides for CLI internals. The zero value is
 // safe: every field is treated as "not set" when empty/nil.

@@ -11,7 +11,7 @@ COPY . .
 
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
-ARG VERSION=2.0.0-dev
+ARG VERSION=2.0.0-dev+exoscale
 
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
     -trimpath \

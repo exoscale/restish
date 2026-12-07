@@ -12,7 +12,7 @@ plugins.
 Exoscale maintains this source-only fork of
 [Restish v2](https://github.com/rest-sh/restish). It is not an official
 Restish distribution. See the
-[v1 upgrade guide](https://rest.sh/docs/getting-started/upgrade-from-v1/)
+[v1 upgrade guide](site/content/en/docs/getting-started/upgrade-from-v1.md)
 before replacing a v1 installation.
 
 The downstream additions cover explicit raw output, richer security warnings,
@@ -75,13 +75,17 @@ and embedder compatibility.
 
 ## Documentation
 
+rest.sh documents upstream Restish. This fork's docs live in
+[`site/content/en/docs/`](site/content/en/docs/), and they win where the two
+differ.
+
 - [Documentation Home](https://rest.sh/docs/)
 - [Tour of Restish](https://rest.sh/docs/getting-started/tour/)
 - [Install](https://rest.sh/docs/getting-started/install/)
 - [Connect to an API](https://rest.sh/docs/getting-started/connect-to-an-api/)
 - [Authentication](https://rest.sh/docs/guides/authentication/)
 - [Plugins](https://rest.sh/docs/plugins/)
-- [Upgrade From v1](https://rest.sh/docs/getting-started/upgrade-from-v1/)
+- [Upgrade From v1](site/content/en/docs/getting-started/upgrade-from-v1.md)
 
 ## Plugins
 
