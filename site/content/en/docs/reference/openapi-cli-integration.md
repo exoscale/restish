@@ -154,7 +154,7 @@ cached for 30 seconds in the private response-cache directory; authenticated
 sets are not persisted. `--rsh-no-cache` bypasses this cache. Any failure returns
 no candidates. A static `enum` always takes precedence and stays offline.
 
-## Required Argument Order
+## Required Argument Positions
 
 Parameter-level `x-cli-position` assigns a one-based position to a required
 argument:
