@@ -438,13 +438,13 @@ func (s *pluginFormatterOutputSession) Close() error {
 }
 
 func (f *PluginFormatter) startOutputSession(w io.Writer, req pluginwire.FormatterRequest) (*pluginFormatterOutputSession, bool, error) {
+	req.PluginConfigJSON = f.PluginConfig
 	stream, err := startPluginFormatterOutputStream(f.context(), f.PluginPath)
 	if err != nil {
 		return nil, false, fmt.Errorf("formatter plugin %s: %w", f.FormatName, err)
 	}
 	session := newPluginFormatterOutputSession(f.FormatName, stream, w, f.Timeout)
 	session.input, session.output, session.interactive = f.Input, w, f.Interactive
-	req.PluginConfigJSON = f.PluginConfig
 	fallback, err := session.exchange(req)
 	if err != nil {
 		return nil, false, fmt.Errorf("formatter plugin %s: %w", f.FormatName, session.closeProcess(err))
