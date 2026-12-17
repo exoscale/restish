@@ -45,11 +45,11 @@ func (f *PluginFormatter) Format(w io.Writer, resp *Response, color bool) error 
 		return f.formatWithHostFallback(w, resp, color)
 	}
 	stream, err := startPluginFormatterStream(f.context(), f.PluginPath, w, pluginwire.FormatterRequest{
-		Type:         "formatter",
-		Format:       f.FormatName,
-		Color:        color,
-		Event:        "start",
-		PluginConfig: f.PluginConfig,
+		Type:             "formatter",
+		Format:           f.FormatName,
+		Color:            color,
+		Event:            "start",
+		PluginConfigJSON: f.PluginConfig,
 		Response: pluginwire.FormatterResponse{
 			Proto:   resp.Proto,
 			Status:  resp.Status,
@@ -78,12 +78,12 @@ func (f *PluginFormatter) FormatValue(w io.Writer, value any, color bool) error 
 		return f.formatValueWithHostFallback(w, value, color)
 	}
 	stream, err := startPluginFormatterStream(f.context(), f.PluginPath, w, pluginwire.FormatterRequest{
-		Type:         "formatter",
-		Format:       f.FormatName,
-		Color:        color,
-		Event:        "start",
-		PluginConfig: f.PluginConfig,
-		Response:     pluginwire.FormatterResponse{},
+		Type:             "formatter",
+		Format:           f.FormatName,
+		Color:            color,
+		Event:            "start",
+		PluginConfigJSON: f.PluginConfig,
+		Response:         pluginwire.FormatterResponse{},
 	})
 	if err != nil {
 		return fmt.Errorf("formatter plugin %s: %w", f.FormatName, err)
@@ -114,11 +114,11 @@ func (f *PluginFormatter) StartValueStream(w io.Writer, base *Response, color bo
 		return f.startValueStreamWithHostFallback(w, base, color)
 	}
 	stream, err := startPluginFormatterStream(f.context(), f.PluginPath, w, pluginwire.FormatterRequest{
-		Type:         "formatter",
-		Format:       f.FormatName,
-		Color:        color,
-		Event:        "start",
-		PluginConfig: f.PluginConfig,
+		Type:             "formatter",
+		Format:           f.FormatName,
+		Color:            color,
+		Event:            "start",
+		PluginConfigJSON: f.PluginConfig,
 		Response: pluginwire.FormatterResponse{
 			Proto:   base.Proto,
 			Status:  base.Status,
@@ -444,7 +444,7 @@ func (f *PluginFormatter) startOutputSession(w io.Writer, req pluginwire.Formatt
 	}
 	session := newPluginFormatterOutputSession(f.FormatName, stream, w, f.Timeout)
 	session.input, session.output, session.interactive = f.Input, w, f.Interactive
-	req.PluginConfig = f.PluginConfig
+	req.PluginConfigJSON = f.PluginConfig
 	fallback, err := session.exchange(req)
 	if err != nil {
 		return nil, false, fmt.Errorf("formatter plugin %s: %w", f.FormatName, session.closeProcess(err))
