@@ -257,11 +257,11 @@ func TestPluginFormatterHostFallbackPreservesSessionOptions(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				if !bytes.Equal(fake.sent[0].PluginConfig, config) {
-					t.Fatalf("start config = %s, want %s", fake.sent[0].PluginConfig, config)
+				if !bytes.Equal(fake.sent[0].PluginConfigJSON, config) {
+					t.Fatalf("start config = %s, want %s", fake.sent[0].PluginConfigJSON, config)
 				}
 				for _, req := range fake.sent[1:] {
-					if len(req.PluginConfig) != 0 {
+					if len(req.PluginConfigJSON) != 0 {
 						t.Fatalf("%s unexpectedly includes plugin config", req.Event)
 					}
 				}
