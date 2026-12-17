@@ -74,6 +74,7 @@ func runStaticCommandPlugin() {
 		Description:       "Test command plugin declaring its commands in its manifest",
 		RestishAPIVersion: 2,
 		Hooks:             []string{"command"},
+		RequiredFeatures:  []string{plugin.FeatureCommandSelect},
 		Commands:          commandPluginCommands,
 	})
 }
